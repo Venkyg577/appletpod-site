@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5, viewport-fit=cover">
+  <title>AppletPod — AI-Powered Interactive Learning Studio</title>
+  <meta name="description" content="Your curriculum. Interactive modules. 5 days. AI-powered interactive learning modules reviewed by an experienced instructional designer.">
+  <meta name="theme-color" content="#E87B35">
+
+  <!-- Fonts: Outfit (headings) + Work Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            accent: '#E87B35',
+            'accent-hover': '#D06A2A',
+            'accent-light': '#FFF3EB',
+            charcoal: '#1A1A2E',
+            warm: '#F7F5F3',
+            'warm-dark': '#EDEBE8',
+          },
+          fontFamily: {
+            heading: ['Outfit', 'system-ui', 'sans-serif'],
+            body: ['Work Sans', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { font-family: 'Work Sans', system-ui, sans-serif; color: #1A1A2E; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Outfit', system-ui, sans-serif; }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: 0.1s; }
+    .reveal-d2 { transition-delay: 0.2s; }
+    .reveal-d3 { transition-delay: 0.3s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* Mobile menu */
+    #mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+    #mobile-menu.open { max-height: 400px; }
+
+    /* Header scroll */
+    header.scrolled { box-shadow: 0 1px 12px rgba(26,26,46,0.06); }
+
+    /* Tab styles */
+    .tab-btn { position: relative; }
+    .tab-btn.active { color: #E87B35; }
+    .tab-btn.active::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 2px; background: #E87B35; border-radius: 1px; }
+
+    /* FAQ accordion */
+    details summary { cursor: pointer; list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+    details summary::marker { display: none; }
+    details[open] summary .faq-chevron { transform: rotate(180deg); }
+    .faq-chevron { transition: transform 0.2s ease-out; }
+
+    /* Pipeline arrow (desktop) */
+    .pipeline-arrow { display: none; }
+    @media (min-width: 768px) {
+      .pipeline-arrow { display: flex; align-items: center; justify-content: center; color: #E87B35; }
+    }
+
+    /* Stat counter */
+    .stat-number { font-variant-numeric: tabular-nums; }
+
+    /* Badge */
+    .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; }
+    .badge-live { background: #ECFDF5; color: #059669; }
+    .badge-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #059669; animation: pulse-dot 2s infinite; }
+    .badge-spots { background: #FFF3EB; color: #E87B35; }
+    @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    /* Section label */
+    .section-label { font-family: 'Outfit', system-ui, sans-serif; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #E87B35; margin-bottom: 0.75rem; }
+
+    /* Pricing highlight */
+    .pricing-col-hl { background: linear-gradient(180deg, #FFF3EB 0%, #FFFFFF 100%); border: 2px solid #E87B35; }
+  </style>
+</head>
+<body class="bg-white">
+
+  <!-- ===== HEADER ===== -->
+  <header id="header" class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm z-50 transition-shadow duration-300">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 font-heading text-xl font-bold text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-md">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="#E87B35"/><circle cx="14" cy="14" r="5" fill="#FFF"/></svg>
+        AppletPod
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-body font-medium text-charcoal/60" aria-label="Main">
+        <a href="#how" class="hover:text-charcoal transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm py-1">How it works</a>
+        <a href="#proof" class="hover:text-charcoal transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm py-1">Demos</a>
+        <a href="#pricing" class="hover:text-charcoal transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm py-1">Pricing</a>
+        <a href="#pilot" class="hover:text-charcoal transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm py-1">Pilot</a>
+        <a href="#cta" class="inline-flex items-center justify-center h-10 px-5 bg-accent text-white rounded-lg font-semibold hover:bg-accent-hover transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">Book a Call</a>
+      </nav>
+      <button id="menu-btn" class="md:hidden w-11 h-11 flex items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer" aria-label="Toggle menu" aria-expanded="false">
+        <div class="w-5 h-4 flex flex-col justify-between">
+          <span class="block h-0.5 w-5 bg-charcoal rounded transition-all duration-200" id="bar1"></span>
+          <span class="block h-0.5 w-5 bg-charcoal rounded transition-all duration-200" id="bar2"></span>
+          <span class="block h-0.5 w-5 bg-charcoal rounded transition-all duration-200" id="bar3"></span>
+        </div>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="md:hidden bg-white border-t border-warm-dark" aria-label="Mobile">
+      <div class="flex flex-col items-center gap-2 py-5 px-4">
+        <a href="#how" class="w-full text-center py-3 text-charcoal/70 hover:text-charcoal font-medium transition-colors rounded-lg cursor-pointer" data-nav>How it works</a>
+        <a href="#proof" class="w-full text-center py-3 text-charcoal/70 hover:text-charcoal font-medium transition-colors rounded-lg cursor-pointer" data-nav>Demos</a>
+        <a href="#pricing" class="w-full text-center py-3 text-charcoal/70 hover:text-charcoal font-medium transition-colors rounded-lg cursor-pointer" data-nav>Pricing</a>
+        <a href="#pilot" class="w-full text-center py-3 text-charcoal/70 hover:text-charcoal font-medium transition-colors rounded-lg cursor-pointer" data-nav>Pilot</a>
+        <a href="#cta" class="w-full text-center py-3 bg-accent text-white font-semibold rounded-lg hover:bg-accent-hover transition-colors cursor-pointer mt-1" data-nav>Book a Call</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== SECTION 1: HERO ===== -->
+    <section class="pt-28 pb-16 md:pt-36 md:pb-24 lg:pt-44 lg:pb-32 px-4 md:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center">
+        <h1 class="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.08] tracking-tight text-charcoal">
+          Your curriculum.<br>Interactive modules.<br><span class="text-accent">5&nbsp;days.</span>
+        </h1>
+        <p class="mt-6 md:mt-8 text-lg md:text-xl text-charcoal/60 max-w-2xl mx-auto leading-relaxed font-light">
+          You bring the subject matter. We turn it into production-ready simulations, branching scenarios, and interactive exercises — using AI, reviewed by an experienced instructional designer.
+        </p>
+        <div class="mt-10 md:mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#proof" class="inline-flex items-center justify-center h-14 px-8 bg-accent text-white rounded-xl text-lg font-semibold hover:bg-accent-hover transition-colors duration-200 shadow-lg shadow-accent/25 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+            See it in action
+            <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+          </a>
+          <a href="#cta" class="inline-flex items-center justify-center h-14 px-8 border-2 border-charcoal/15 text-charcoal rounded-xl text-lg font-semibold hover:border-charcoal/30 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+            Book a Call
+            <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+        <p class="mt-6 text-sm text-charcoal/40 font-medium tracking-wide">
+          100+ interactive modules shipped &middot; Built by a 10-year BYJU'S veteran
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 2: THE PROBLEM ===== -->
+    <section class="bg-warm py-16 md:py-24 lg:py-28 px-4 md:px-6 lg:px-8">
+      <div class="max-w-2xl mx-auto reveal">
+        <p class="section-label">The Problem</p>
+        <h2 class="font-heading text-3xl md:text-4xl lg:text-[2.75rem] font-bold text-charcoal leading-tight">
+          You know your subject. You just can't build the tech.
+        </h2>
+        <div class="mt-8 space-y-5 text-charcoal/65 text-[1.0625rem] leading-[1.75]">
+          <p>You have professors, trainers, subject matter experts. They know the curriculum inside out.</p>
+          <p>But when it's time to turn that knowledge into something students actually interact with — simulations they can manipulate, scenarios they can navigate, exercises that give instant feedback — it falls apart.</p>
+          <p>Agencies charge <strong class="text-charcoal font-semibold">$45,000–180,000 per hour of content</strong> at the premium end, and even mid-tier agencies run $5,000–15,000 per module. They take 4–8 weeks. They put four people between you and the output — and none of them understand your subject the way you do.</p>
+          <p>Freelancers are cheaper but inconsistent. Most build from templates. Few understand pedagogy. Fewer understand code. Almost none understand both.</p>
+          <p>DIY tools like Articulate or iSpring? They still need someone who knows what good instructional design looks like.</p>
+          <p class="font-semibold text-charcoal text-lg">You need someone who gets learning AND builds fast.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 3: HOW IT WORKS (Pipeline) ===== -->
+    <section id="how" class="py-16 md:py-24 lg:py-28 px-4 md:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal text-center md:text-left">
+          <p class="section-label">How It Works</p>
+          <h2 class="font-heading text-3xl md:text-4xl lg:text-[2.75rem] font-bold text-charcoal leading-tight">
+            We don't start with tech. We start with your curriculum.
+          </h2>
+        </div>
+
+        <!-- Pipeline: horizontal on desktop, vertical on mobile -->
+        <div class="mt-14 flex flex-col md:flex-row md:items-stretch gap-6 md:gap-0">
+          <!-- Step 1 -->
+          <div class="reveal reveal-d1 flex-1 bg-warm rounded-2xl p-6 md:p-7 relative">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center font-heading font-bold text-sm flex-shrink-0">01</span>
+              <h3 class="font-heading text-lg font-bold text-charcoal">You send your content</h3>
+            </div>
+            <p class="text-charcoal/60 text-[0.9375rem] leading-relaxed">Slides, textbooks, lesson plans, recordings — whatever you have. We study the learning objectives and figure out what should become interactive.</p>
+          </div>
+          <!-- Arrow -->
+          <div class="pipeline-arrow w-12 flex-shrink-0 pt-10">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </div>
+          <!-- Step 2 -->
+          <div class="reveal reveal-d2 flex-1 bg-warm rounded-2xl p-6 md:p-7 relative">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center font-heading font-bold text-sm flex-shrink-0">02</span>
+              <h3 class="font-heading text-lg font-bold text-charcoal">We build with AI, review with experience</h3>
+            </div>
+            <p class="text-charcoal/60 text-[0.9375rem] leading-relaxed">Our AI-powered workflow generates modules at speed. Every module is reviewed by an experienced instructional designer. You see drafts early. You stay in control.</p>
+          </div>
+          <!-- Arrow -->
+          <div class="pipeline-arrow w-12 flex-shrink-0 pt-10">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </div>
+          <!-- Step 3 -->
+          <div class="reveal reveal-d3 flex-1 bg-warm rounded-2xl p-6 md:p-7 relative">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center font-heading font-bold text-sm flex-shrink-0">03</span>
+              <h3 class="font-heading text-lg font-bold text-charcoal">You get production-ready modules</h3>
+            </div>
+            <p class="text-charcoal/60 text-[0.9375rem] leading-relaxed">React-based simulations, drag-and-drop, branching scenarios. Works on any device, offline included. SCORM-compatible. Source files included. You own everything.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 4: WHY APPLETPOD (Numbered Grid) ===== -->
+    <section class="bg-warm py-16 md:py-24 lg:py-28 px-4 md:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal">
+          <p class="section-label">Why AppletPod</p>
+          <h2 class="font-heading text-3xl md:text-4xl lg:text-[2.75rem] font-bold text-charcoal leading-tight max-w-2xl">
+            Built with AI. Reviewed by an instructional designer. Shipped in days.
+          </h2>
+        </div>
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+          <div class="reveal reveal-d1 bg-white rounded-xl p-6 hover:shadow-md transition-shadow duration-200">
+            <span class="font-heading text-3xl font-extrabold text-accent/30">01</span>
+            <h3 class="mt-3 font-heading text-lg font-bold text-charcoal">Speed that's real, not promised</h3>
+            <p class="mt-2 text-sm text-charcoal/55 leading-relaxed">AI handles code generation, layouts, interaction logic. What takes agencies 4–8 weeks takes us days. The workflow is fundamentally different.</p>
+          </div>
+          <div class="reveal reveal-d1 bg-white rounded-xl p-6 hover:shadow-md transition-shadow duration-200">
+            <span class="font-heading text-3xl font-extrabold text-accent/30">02</span>
+            <h3 class="mt-3 font-heading text-lg font-bold text-charcoal">Pedagogy stays in the loop</h3>
+            <p class="mt-2 text-sm text-charcoal/55 leading-relaxed">Every module reviewed by an instructional designer with 10+ years in education. AI builds fast. Human expertise makes sure it teaches.</p>
+          </div>
+          <div class="reveal reveal-d2 bg-white rounded-xl p-6 hover:shadow-md transition-shadow duration-200">
+            <span class="font-heading text-3xl font-extrabold text-accent/30">03</span>
+            <h3 class="mt-3 font-heading text-lg font-bold text-charcoal">No layers between you and the work</h3>
+            <p class="mt-2 text-sm text-charcoal/55 leading-relaxed">You talk directly to the person building your modules. No account managers. No project coordinators. You see every step.</p>
+          </div>
+          <div class="reveal reveal-d2 bg-white rounded-xl p-6 hover:shadow-md transition-shadow duration-200">
+            <span class="font-heading text-3xl font-extrabold text-accent/30">04</span>
+            <h3 class="mt-3 font-heading text-lg font-bold text-charcoal">Custom from your content</h3>
+            <p class="mt-2 text-sm text-charcoal/55 leading-relaxed">No template gallery. We build from YOUR curriculum, YOUR learning objectives. Every module is specific to what your learners need.</p>
+          </div>
+          <div class="reveal reveal-d3 bg-white rounded-xl p-6 hover:shadow-md transition-shadow duration-200">
+            <span class="font-heading text-3xl font-extrabold text-accent/30">05</span>
+            <h3 class="mt-3 font-heading text-lg font-bold text-charcoal">You own everything</h3>
+            <p class="mt-2 text-sm text-charcoal/55 leading-relaxed">Modules, source files, assets. No lock-in. No proprietary formats. Built with React — works anywhere, including offline.</p>
+          </div>
+          <div class="reveal reveal-d3 bg-white rounded-xl p-6 hover:shadow-md transition-shadow duration-200">
+            <span class="font-heading text-3xl font-extrabold text-accent/30">06</span>
+            <h3 class="mt-3 font-heading text-lg font-bold text-charcoal">Works on any device</h3>
+            <p class="mt-2 text-sm text-charcoal/55 leading-relaxed">Desktop, tablet, phone — even offline. SCORM-compatible, plugs into any LMS. No app installs required.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 5: PROOF / DEMOS (Tabbed) ===== -->
+    <section id="proof" class="py-16 md:py-24 lg:py-28 px-4 md:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="reveal text-center">
+          <p class="section-label">Proof</p>
+          <h2 class="font-heading text-3xl md:text-4xl lg:text-[2.75rem] font-bold text-charcoal">
+            Don't take our word for it. Try it.
+          </h2>
+        </div>
+
+        <!-- Tabs -->
+        <div class="mt-10 reveal">
+          <div class="flex items-center justify-center gap-1 border-b border-charcoal/10 mb-0" role="tablist" aria-label="Demo types">
+            <button class="tab-btn active px-5 py-3 text-sm font-semibold font-heading text-charcoal/50 hover:text-charcoal transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-t-md" role="tab" aria-selected="true" aria-controls="demo-sim" data-tab="sim">
+              Simulations
+            </button>
+            <button class="tab-btn px-5 py-3 text-sm font-semibold font-heading text-charcoal/50 hover:text-charcoal transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-t-md" role="tab" aria-selected="false" aria-controls="demo-dnd" data-tab="dnd">
+              Drag &amp; Drop
+            </button>
+            <button class="tab-btn px-5 py-3 text-sm font-semibold font-heading text-charcoal/50 hover:text-charcoal transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-t-md" role="tab" aria-selected="false" aria-controls="demo-branch" data-tab="branch">
+              Branching
+            </button>
+          </div>
+
+          <!-- Tab panels -->
+          <div id="demo-sim" class="tab-panel bg-warm rounded-b-2xl rounded-tr-2xl overflow-hidden" role="tabpanel">
+            <div class="aspect-video bg-warm-dark relative flex items-center justify-center">
+              <iframe class="w-full h-full absolute inset-0 z-10 hidden" src="about:blank" title="Science Simulation" loading="lazy" style="border:none;"></iframe>
+              <div class="flex flex-col items-center justify-center p-8 text-center">
+                <svg class="w-16 h-16 text-accent/40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714a2.25 2.25 0 00.659 1.591L19 14.5M14.25 3.104c.251.023.501.05.75.082M19 14.5l-2.47 2.47a2.25 2.25 0 01-1.591.659H9.061a2.25 2.25 0 01-1.591-.659L5 14.5m14 0V17a2.25 2.25 0 01-2.25 2.25H7.25A2.25 2.25 0 015 17v-2.5"/></svg>
+                <p class="mt-4 font-heading font-semibold text-charcoal/40">Interactive demo loads here</p>
+              </div>
+            </div>
+            <div class="p-5 flex items-center justify-between">
+              <div>
+                <div class="flex items-center gap-2">
+                  <p class="font-heading font-bold text-charcoal">Science Simulation</p>
+                  <span class="badge badge-live">Live</span>
+                </div>
+                <p class="mt-1 text-sm text-charcoal/50">Students manipulate variables and see results in real-time</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="demo-dnd" class="tab-panel bg-warm rounded-b-2xl rounded-tr-2xl overflow-hidden hidden" role="tabpanel">
+            <div class="aspect-video bg-warm-dark relative flex items-center justify-center">
+              <iframe class="w-full h-full absolute inset-0 z-10 hidden" src="about:blank" title="Drag and Drop" loading="lazy" style="border:none;"></iframe>
+              <div class="flex flex-col items-center justify-center p-8 text-center">
+                <svg class="w-16 h-16 text-accent/40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
+                <p class="mt-4 font-heading font-semibold text-charcoal/40">Interactive demo loads here</p>
+              </div>
+            </div>
+            <div class="p-5 flex items-center justify-between">
+              <div>
+                <div class="flex items-center gap-2">
+                  <p class="font-heading font-bold text-charcoal">Drag-and-Drop Classification</p>
+                  <span class="badge badge-live">Live</span>
+                </div>
+                <p class="mt-1 text-sm text-charcoal/50">Learners sort concepts with instant feedback</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="demo-branch" class="tab-panel bg-warm rounded-b-2xl rounded-tr-2xl overflow-hidden hidden" role="tabpanel">
+            <div class="aspect-video bg-warm-dark relative flex items-center justify-center">
+              <iframe class="w-full h-full absolute inset-0 z-10 hidden" src="about:blank" title="Branching Scenario" loading="lazy" style="border:none;"></iframe>
+              <div class="flex flex-col items-center justify-center p-8 text-center">
+                <svg class="w-16 h-16 text-accent/40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg>
+                <p class="mt-4 font-heading font-semibold text-charcoal/40">Interactive demo loads here</p>
+              </div>
+            </div>
+            <div class="p-5 flex items-center justify-between">
+              <div>
+                <div class="flex items-center gap-2">
+                  <p class="font-heading font-bold text-charcoal">Branching Scenario</p>
+                  <span class="badge badge-live">Live</span>
+                </div>
+                <p class="mt-1 text-sm text-charcoal/50">Decision-making with real consequences</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-6 text-center text-charcoal/45 text-sm reveal">Not a demo. These are real modules built from static curriculum documents. Each took under 24 hours.</p>
+
+        <!-- Stats with counter effect -->
+        <div class="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-8 text-center reveal">
+          <div class="p-6">
+            <p class="font-heading text-4xl md:text-5xl font-extrabold text-accent stat-number" data-count="100">0+</p>
+            <p class="mt-3 text-sm text-charcoal/50 font-medium">Interactive modules shipped</p>
+          </div>
+          <div class="p-6 border-y sm:border-y-0 sm:border-x border-warm-dark">
+            <p class="font-heading text-4xl md:text-5xl font-extrabold text-accent stat-number" data-count="10">0 yrs</p>
+            <p class="mt-3 text-sm text-charcoal/50 font-medium">At BYJU'S — led studio ops for 300+ people</p>
+          </div>
+          <div class="p-6">
+            <p class="font-heading text-4xl md:text-5xl font-extrabold text-accent stat-number" data-count="716">0 hrs</p>
+            <p class="mt-3 text-sm text-charcoal/50 font-medium leading-snug">Industry standard per hour of content. We deliver in a fraction.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 6: WHO IT'S FOR ===== -->
+    <section class="bg-warm py-16 md:py-24 lg:py-28 px-4 md:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="reveal">
+          <p class="section-label">Who It's For</p>
+          <h2 class="font-heading text-3xl md:text-4xl lg:text-[2.75rem] font-bold text-charcoal leading-tight">
+            You have the expertise. We have the tech.
+          </h2>
+        </div>
+        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="reveal reveal-d1 bg-white rounded-xl p-6 hover:shadow-md transition-shadow duration-200">
+            <div class="w-11 h-11 rounded-lg bg-accent-light flex items-center justify-center">
+              <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342"/></svg>
+            </div>
+            <h3 class="mt-4 font-heading font-bold text-charcoal">Universities &amp; Colleges</h3>
+            <p class="mt-2 text-sm text-charcoal/55 leading-relaxed">STEM, nursing, science programs that need to digitize curriculum. Your faculty knows the subject. We build the modules they can't.</p>
+          </div>
+          <div class="reveal reveal-d1 bg-white rounded-xl p-6 hover:shadow-md transition-shadow duration-200">
+            <div class="w-11 h-11 rounded-lg bg-accent-light flex items-center justify-center">
+              <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+            </div>
+            <h3 class="mt-4 font-heading font-bold text-charcoal">EdTech Startups</h3>
+            <p class="mt-2 text-sm text-charcoal/55 leading-relaxed">Content is your product. You need production-quality interactive modules, not slide decks. Fast iterations as your curriculum evolves.</p>
+          </div>
+          <div class="reveal reveal-d2 bg-white rounded-xl p-6 hover:shadow-md transition-shadow duration-200">
+            <div class="w-11 h-11 rounded-lg bg-accent-light flex items-center justify-center">
+              <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+            </div>
+            <h3 class="mt-4 font-heading font-bold text-charcoal">Healthcare Training</h3>
+            <p class="mt-2 text-sm text-charcoal/55 leading-relaxed">Clinical simulations, compliance scenarios, procedure walkthroughs. Where training isn't optional and quality can't be compromised.</p>
+          </div>
+          <div class="reveal reveal-d2 bg-white rounded-xl p-6 hover:shadow-md transition-shadow duration-200">
+            <div class="w-11 h-11 rounded-lg bg-accent-light flex items-center justify-center">
+              <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3H21m-3.75 3H21"/></svg>
+            </div>
+            <h3 class="mt-4 font-heading font-bold text-charcoal">Corporate L&amp;D Teams</h3>
+            <p class="mt-2 text-sm text-charcoal/55 leading-relaxed">Your employees need engaging training. We build what your LMS should have had from the start.</p>
+          </div>
+          <div class="reveal reveal-d3 bg-white rounded-xl p-6 hover:shadow-md transition-shadow duration-200">
+            <div class="w-11 h-11 rounded-lg bg-accent-light flex items-center justify-center">
+              <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+            </div>
+            <h3 class="mt-4 font-heading font-bold text-charcoal">Career &amp; Upskilling</h3>
+            <p class="mt-2 text-sm text-charcoal/55 leading-relaxed">Interactive content that helps learners practice, not just watch. The kind that improves completion rates and outcomes.</p>
+          </div>
+          <div class="reveal reveal-d3 bg-white rounded-xl p-6 hover:shadow-md transition-shadow duration-200">
+            <div class="w-11 h-11 rounded-lg bg-accent-light flex items-center justify-center">
+              <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+            </div>
+            <h3 class="mt-4 font-heading font-bold text-charcoal">Training Providers</h3>
+            <p class="mt-2 text-sm text-charcoal/55 leading-relaxed">You deliver the expertise, we make it interactive. Scale your training catalog without scaling your tech team.</p>
+          </div>
+        </div>
+        <p class="mt-8 text-charcoal/50 text-base leading-relaxed reveal">If your team has the domain knowledge and the budget, but not the tech team to build interactive content — that's exactly what AppletPod exists for.</p>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 7: PRICING ===== -->
+    <section id="pricing" class="py-16 md:py-24 lg:py-28 px-4 md:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal text-center">
+          <p class="section-label">Pricing</p>
+          <h2 class="font-heading text-3xl md:text-4xl lg:text-[2.75rem] font-bold text-charcoal">
+            Transparent pricing. No surprises.
+          </h2>
+        </div>
+
+        <!-- Mobile: cards -->
+        <div class="mt-12 md:hidden space-y-4 reveal">
+          <div class="border border-charcoal/10 rounded-xl p-5">
+            <p class="text-xs font-heading font-semibold text-charcoal/35 uppercase tracking-widest">Premium Agency</p>
+            <p class="mt-2 font-heading text-xl font-bold text-charcoal">$45K–180K <span class="text-sm font-normal text-charcoal/40">/hr of content</span></p>
+            <div class="mt-3 space-y-1.5 text-sm text-charcoal/50"><p>11–20 weeks</p><p>Custom + Storyline</p><p>Dedicated ID team</p><p>Through PM layers</p></div>
+          </div>
+          <div class="border border-charcoal/10 rounded-xl p-5">
+            <p class="text-xs font-heading font-semibold text-charcoal/35 uppercase tracking-widest">Mid-tier Agency</p>
+            <p class="mt-2 font-heading text-xl font-bold text-charcoal">$5K–15K <span class="text-sm font-normal text-charcoal/40">/module</span></p>
+            <div class="mt-3 space-y-1.5 text-sm text-charcoal/50"><p>4–8 weeks</p><p>Mostly Storyline</p><p>Sometimes reviewed</p><p>Through PM layers</p></div>
+          </div>
+          <div class="pricing-col-hl rounded-xl p-5">
+            <p class="text-xs font-heading font-semibold text-accent uppercase tracking-widest">AppletPod</p>
+            <p class="mt-2 font-heading text-xl font-bold text-charcoal">$2,500–5,000 <span class="text-sm font-normal text-charcoal/50">/module</span></p>
+            <div class="mt-3 space-y-1.5 text-sm text-charcoal/70 font-medium"><p>1–2 weeks</p><p>React (custom code)</p><p>Every module reviewed</p><p>Direct with builder</p></div>
+          </div>
+          <div class="border border-charcoal/10 rounded-xl p-5">
+            <p class="text-xs font-heading font-semibold text-charcoal/35 uppercase tracking-widest">Freelancer</p>
+            <p class="mt-2 font-heading text-xl font-bold text-charcoal">$1,500–3,000 <span class="text-sm font-normal text-charcoal/40">/module</span></p>
+            <div class="mt-3 space-y-1.5 text-sm text-charcoal/50"><p>2–4 weeks</p><p>Storyline/templates</p><p>Rarely reviewed</p><p>Variable</p></div>
+          </div>
+        </div>
+
+        <!-- Desktop: table -->
+        <div class="mt-12 hidden md:block reveal">
+          <table class="w-full text-left text-sm" role="table">
+            <thead>
+              <tr class="border-b-2 border-charcoal/10">
+                <th class="py-4 pr-4 font-heading font-semibold text-charcoal/40 w-[15%]"></th>
+                <th class="py-4 px-4 font-heading font-semibold text-charcoal/40">Premium Agency</th>
+                <th class="py-4 px-4 font-heading font-semibold text-charcoal/40">Mid-tier Agency</th>
+                <th class="py-4 px-5 font-heading font-bold text-accent pricing-col-hl rounded-t-xl border-b-0">AppletPod</th>
+                <th class="py-4 px-4 font-heading font-semibold text-charcoal/40">Freelancer</th>
+              </tr>
+            </thead>
+            <tbody class="text-charcoal/60">
+              <tr class="border-b border-charcoal/5">
+                <td class="py-4 pr-4 font-heading font-semibold text-charcoal">Price</td>
+                <td class="py-4 px-4">$45K–180K/hr of content</td>
+                <td class="py-4 px-4">$5K–15K/module</td>
+                <td class="py-4 px-5 font-semibold text-charcoal bg-accent-light/50 border-x-2 border-accent">$2,500–5,000/module</td>
+                <td class="py-4 px-4">$1,500–3,000/module</td>
+              </tr>
+              <tr class="border-b border-charcoal/5">
+                <td class="py-4 pr-4 font-heading font-semibold text-charcoal">Delivery</td>
+                <td class="py-4 px-4">11–20 weeks</td>
+                <td class="py-4 px-4">4–8 weeks</td>
+                <td class="py-4 px-5 font-semibold text-charcoal bg-accent-light/50 border-x-2 border-accent">1–2 weeks</td>
+                <td class="py-4 px-4">2–4 weeks</td>
+              </tr>
+              <tr class="border-b border-charcoal/5">
+                <td class="py-4 pr-4 font-heading font-semibold text-charcoal">Tech</td>
+                <td class="py-4 px-4">Custom + Storyline</td>
+                <td class="py-4 px-4">Mostly Storyline</td>
+                <td class="py-4 px-5 font-semibold text-charcoal bg-accent-light/50 border-x-2 border-accent">React (custom code)</td>
+                <td class="py-4 px-4">Storyline/templates</td>
+              </tr>
+              <tr class="border-b border-charcoal/5">
+                <td class="py-4 pr-4 font-heading font-semibold text-charcoal">Pedagogy</td>
+                <td class="py-4 px-4">Dedicated ID team</td>
+                <td class="py-4 px-4">Sometimes</td>
+                <td class="py-4 px-5 font-semibold text-charcoal bg-accent-light/50 border-x-2 border-accent">Every module</td>
+                <td class="py-4 px-4">Rarely</td>
+              </tr>
+              <tr>
+                <td class="py-4 pr-4 font-heading font-semibold text-charcoal">Communication</td>
+                <td class="py-4 px-4">Through PM layers</td>
+                <td class="py-4 px-4">Through PM layers</td>
+                <td class="py-4 px-5 font-semibold text-charcoal bg-accent-light/50 border-x-2 border-b-2 border-accent rounded-b-xl">Direct with builder</td>
+                <td class="py-4 px-4">Variable</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 8: PILOT ===== -->
+    <section id="pilot" class="bg-warm py-16 md:py-24 lg:py-28 px-4 md:px-6 lg:px-8">
+      <div class="max-w-2xl mx-auto text-center">
+        <div class="reveal">
+          <p class="section-label">Get Started</p>
+          <h2 class="font-heading text-3xl md:text-4xl lg:text-[2.75rem] font-bold text-charcoal leading-tight">
+            Not convinced? Send us one lesson. We'll show you.
+          </h2>
+        </div>
+        <div class="mt-10 reveal reveal-d1">
+          <!-- Scarcity badge -->
+          <div class="mb-5">
+            <span class="badge badge-spots">Limited pilot spots each month &middot; 7 remaining</span>
+          </div>
+          <div class="bg-white rounded-2xl p-7 md:p-10 shadow-sm text-left inline-block max-w-lg w-full">
+            <p class="font-heading text-2xl md:text-3xl font-extrabold text-accent text-center leading-snug">
+              $1,500. 3&nbsp;modules.<br>5&nbsp;business days.
+            </p>
+            <p class="mt-5 text-charcoal/60 text-[1.0625rem] leading-relaxed">
+              Pick any section of your curriculum. We'll turn it into 3 production-ready interactive modules. You see the quality, the speed, and the process — before committing to anything bigger.
+            </p>
+            <ul class="mt-6 space-y-3.5" role="list">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+                <span class="text-sm text-charcoal/60">3 custom interactive modules built from your content</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+                <span class="text-sm text-charcoal/60">Reviewed by an experienced instructional designer</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+                <span class="text-sm text-charcoal/60">SCORM-compatible, works on any device</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+                <span class="text-sm text-charcoal/60">Source files are yours</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+                <span class="text-sm text-charcoal/60">Delivered in 5 business days</span>
+              </li>
+            </ul>
+            <p class="mt-6 text-xs text-charcoal/35 text-center font-medium tracking-wide">No retainers. No long-term contracts. Just proof.</p>
+          </div>
+        </div>
+        <div class="mt-8">
+          <a href="#cta" class="inline-flex items-center justify-center h-14 px-8 bg-accent text-white rounded-xl text-lg font-semibold hover:bg-accent-hover transition-colors duration-200 shadow-lg shadow-accent/25 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+            Start a Pilot — $1,500
+            <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 9: ABOUT (Founder) ===== -->
+    <section class="py-16 md:py-24 lg:py-28 px-4 md:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto">
+        <div class="reveal">
+          <p class="section-label">The Builder</p>
+          <h2 class="font-heading text-3xl md:text-4xl lg:text-[2.75rem] font-bold text-charcoal leading-tight">
+            Who's behind this?
+          </h2>
+        </div>
+
+        <div class="mt-10 reveal reveal-d1 flex flex-col md:flex-row gap-8 items-start">
+          <!-- Photo placeholder -->
+          <div class="flex-shrink-0 mx-auto md:mx-0">
+            <div class="w-28 h-28 md:w-36 md:h-36 rounded-full bg-warm-dark flex items-center justify-center border-4 border-accent/20">
+              <!-- Replace with: <img src="venky-photo.jpg" alt="Venkatesh G" class="w-full h-full rounded-full object-cover"> -->
+              <svg class="w-12 h-12 text-charcoal/20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </div>
+          </div>
+          <!-- Bio -->
+          <div class="flex-1">
+            <!-- Pull quote -->
+            <blockquote class="text-xl md:text-2xl font-heading font-semibold text-charcoal/80 italic leading-snug border-l-4 border-accent pl-5 mb-6">
+              "I spent a decade at BYJU'S understanding how people actually learn. Now I build the same quality — independently, faster, with AI."
+            </blockquote>
+
+            <div class="space-y-4 text-charcoal/65 text-[1.0625rem] leading-[1.75]">
+              <p>I'm <strong class="text-charcoal font-semibold">Venkatesh G</strong>. I led studio operations for 300+ people at BYJU'S and helped build the interactive content engine behind one of the world's largest EdTech platforms.</p>
+              <p>I've lived at the intersection of pedagogy, technology, and scale for over a decade — not as a developer guessing at instructional design, but as someone who understands both deeply.</p>
+              <p class="font-semibold text-charcoal">AppletPod isn't an agency. It's a studio. One senior builder with AI leverage, direct communication, and a decade of knowing what works in education.</p>
+            </div>
+
+            <!-- Credential badges -->
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-charcoal/50 bg-warm px-3 py-1.5 rounded-full">
+                <svg class="w-3.5 h-3.5 text-accent" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+                10+ Years EdTech
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-charcoal/50 bg-warm px-3 py-1.5 rounded-full">
+                <svg class="w-3.5 h-3.5 text-accent" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+                300+ Team Led
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-charcoal/50 bg-warm px-3 py-1.5 rounded-full">
+                <svg class="w-3.5 h-3.5 text-accent" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+                100+ Modules Shipped
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 9.5: FAQ (Accordion) ===== -->
+    <section class="bg-warm py-16 md:py-24 lg:py-28 px-4 md:px-6 lg:px-8">
+      <div class="max-w-2xl mx-auto">
+        <div class="reveal">
+          <p class="section-label">Common Questions</p>
+          <h2 class="font-heading text-3xl md:text-4xl lg:text-[2.75rem] font-bold text-charcoal leading-tight">
+            Got questions? We've got answers.
+          </h2>
+        </div>
+
+        <div class="mt-10 space-y-3 reveal reveal-d1">
+          <details class="bg-white rounded-xl group">
+            <summary class="flex items-center justify-between p-5 font-heading font-semibold text-charcoal hover:text-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-xl">
+              How fast can you really deliver?
+              <svg class="faq-chevron w-5 h-5 text-charcoal/30 flex-shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-charcoal/60 leading-relaxed -mt-1">
+              Most modules are delivered within 5 business days. Complex simulations with custom logic may take 7–10 days. We'll give you a realistic timeline upfront — no surprises.
+            </div>
+          </details>
+
+          <details class="bg-white rounded-xl group">
+            <summary class="flex items-center justify-between p-5 font-heading font-semibold text-charcoal hover:text-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-xl">
+              What if I don't have polished content — just rough notes?
+              <svg class="faq-chevron w-5 h-5 text-charcoal/30 flex-shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-charcoal/60 leading-relaxed -mt-1">
+              That's fine. Most clients send us raw curriculum — slides, textbooks, even recordings. We extract the learning objectives and figure out what should become interactive.
+            </div>
+          </details>
+
+          <details class="bg-white rounded-xl group">
+            <summary class="flex items-center justify-between p-5 font-heading font-semibold text-charcoal hover:text-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-xl">
+              Do the modules work with our LMS?
+              <svg class="faq-chevron w-5 h-5 text-charcoal/30 flex-shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-charcoal/60 leading-relaxed -mt-1">
+              Yes. Every module is SCORM-compatible and works with any modern LMS — Canvas, Moodle, Blackboard, Docebo, you name it. They also work standalone on any device, including offline.
+            </div>
+          </details>
+
+          <details class="bg-white rounded-xl group">
+            <summary class="flex items-center justify-between p-5 font-heading font-semibold text-charcoal hover:text-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-xl">
+              What if I need changes after delivery?
+              <svg class="faq-chevron w-5 h-5 text-charcoal/30 flex-shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-charcoal/60 leading-relaxed -mt-1">
+              You get the source files. You can make changes yourself or come back to us. We include one round of revisions in every project.
+            </div>
+          </details>
+
+          <details class="bg-white rounded-xl group">
+            <summary class="flex items-center justify-between p-5 font-heading font-semibold text-charcoal hover:text-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-xl">
+              How is this different from hiring a freelancer on Upwork?
+              <svg class="faq-chevron w-5 h-5 text-charcoal/30 flex-shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <div class="px-5 pb-5 text-sm text-charcoal/60 leading-relaxed -mt-1">
+              Freelancers build from templates. We build custom from your curriculum. Every module is reviewed by an experienced instructional designer — not just a developer checking if the code runs. And we deliver in days, not weeks.
+            </div>
+          </details>
+        </div>
+
+        <p class="mt-6 text-sm text-charcoal/45 text-center reveal">
+          Can't find your answer? Email <a href="mailto:venky@appletpod.com" class="text-accent hover:text-accent-hover underline underline-offset-2 transition-colors duration-200 cursor-pointer">venky@appletpod.com</a> — we respond within 24 hours.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 10: FINAL CTA ===== -->
+    <section id="cta" class="bg-charcoal py-16 md:py-24 lg:py-28 px-4 md:px-6 lg:px-8">
+      <div class="max-w-2xl mx-auto text-center reveal">
+        <p class="section-label" style="color: #E87B35;">Let's Go</p>
+        <h2 class="font-heading text-3xl md:text-4xl lg:text-[2.75rem] font-bold text-white leading-tight">
+          Your curriculum deserves better than slides.
+        </h2>
+        <p class="mt-6 text-lg text-white/60 max-w-xl mx-auto leading-relaxed">
+          Send your content. Get back interactive modules that actually teach. Five days.
+        </p>
+        <div class="mt-10">
+          <!-- Calendly placeholder -->
+          <div class="bg-white/[0.06] border border-white/10 rounded-2xl p-8 max-w-md mx-auto">
+            <p class="text-white/35 text-sm mb-5 font-medium">Calendly booking widget loads here</p>
+            <!-- Replace with: <div class="calendly-inline-widget" data-url="https://calendly.com/YOUR_LINK" style="min-width:320px;height:630px;"></div> -->
+            <a href="#" class="inline-flex items-center justify-center w-full h-14 bg-accent text-white rounded-xl text-lg font-semibold hover:bg-accent-hover transition-colors duration-200 shadow-lg shadow-accent/30 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal">
+              Book a Call
+              <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+          </div>
+          <p class="mt-6 text-white/40 text-sm">
+            Or email directly — <a href="mailto:venky@appletpod.com" class="text-accent hover:text-accent-hover underline underline-offset-2 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">venky@appletpod.com</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-charcoal border-t border-white/[0.06] py-8 px-4 md:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-white/30">
+      <p class="flex items-center gap-2">
+        <svg width="16" height="16" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="#E87B35"/><circle cx="14" cy="14" r="5" fill="#FFF"/></svg>
+        AppletPod — AI-Powered Interactive Learning Studio
+      </p>
+      <p>&copy; 2026 AppletPod</p>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    // --- Mobile menu ---
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const bar1 = document.getElementById('bar1');
+    const bar2 = document.getElementById('bar2');
+    const bar3 = document.getElementById('bar3');
+    let isOpen = false;
+
+    function toggleMenu() {
+      isOpen = !isOpen;
+      mobileMenu.classList.toggle('open', isOpen);
+      menuBtn.setAttribute('aria-expanded', isOpen);
+      bar1.style.transform = isOpen ? 'rotate(45deg) translate(3px, 3px)' : '';
+      bar2.style.opacity = isOpen ? '0' : '1';
+      bar3.style.transform = isOpen ? 'rotate(-45deg) translate(3px, -3px)' : '';
+    }
+    menuBtn.addEventListener('click', toggleMenu);
+    mobileMenu.querySelectorAll('[data-nav]').forEach(link => {
+      link.addEventListener('click', () => { if (isOpen) toggleMenu(); });
+    });
+
+    // --- Header shadow ---
+    const header = document.getElementById('header');
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          header.classList.toggle('scrolled', window.scrollY > 10);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    // --- Tabs ---
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        // Update buttons
+        tabBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        // Update panels
+        tabPanels.forEach(p => p.classList.add('hidden'));
+        document.getElementById('demo-' + target).classList.remove('hidden');
+      });
+    });
+
+    // --- Scroll reveal ---
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!prefersReducedMotion) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    }
+
+    // --- Stat counter animation ---
+    const statObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.count, 10);
+          const suffix = el.textContent.replace(/[\d,]+/, '');
+          const duration = 1500;
+          const start = performance.now();
+
+          function animate(now) {
+            const elapsed = now - start;
+            const progress = Math.min(elapsed / duration, 1);
+            // Ease out cubic
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.round(eased * target);
+            el.textContent = current.toLocaleString() + suffix;
+            if (progress < 1) requestAnimationFrame(animate);
+          }
+
+          if (!prefersReducedMotion) {
+            requestAnimationFrame(animate);
+          } else {
+            el.textContent = target.toLocaleString() + suffix;
+          }
+          statObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('[data-count]').forEach(el => statObserver.observe(el));
+  </script>
+</body>
+</html>
